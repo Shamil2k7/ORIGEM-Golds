@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - ORIGEM</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8b5e3c;
+            --dark: #3d2b1f;
+            --bg: #fdfaf7;
+            --white: #ffffff;
+            --border: #eee;
+            --gold: #c49a6c;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 40px;
+        }
+
+        .cart-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* Cart Items */
+        .cart-items {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .item-left img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .item-details h4 {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .item-details p {
+            margin: 5px 0 0;
+            color: gray;
+        }
+
+        /* Quantity */
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity button {
+            background: var(--primary);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .quantity input {
+            width: 40px;
+            text-align: center;
+            padding: 5px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        /* Remove */
+        .remove {
+            color: #c0392b;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Summary */
+        .summary {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary h3 {
+            font-family: 'Playfair Display', serif;
+            margin-top: 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .total {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: black;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cart-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">ORIGEM</div>
+        <div>🛍 My Cart</div>
+    </header>
+
+    <div class="container">
+        <h1>Your Shopping Cart</h1>
+
+        <div class="cart-wrapper">
+
+            <!-- Cart Items -->
+            <div class="cart-items">
+                <% for (let i=0; i < carts.length; i++) {%>
+                    <div class="cart-item">
+                        <div class="item-left">
+                            <img src="/image/<%=carts[i].Image%>" alt="">
+                            <div class="item-details">
+                                <h4>
+                                    <%=carts[i].Name%>
+                                </h4>
+                                <p>₹ <%=carts[i].Price%>
+                                </p>
+                                <span onclick="window.location='/removecart?cartid=<%=carts[i]._id%>'" class="remove">Remove</span>
+                            </div>
+                        </div>
+
+                        <div class="quantity">
+                            <button onclick="window.location='/mainesoneqtn?cardid=<%=carts[i]._id%>'">-</button>
+                            <input type="text" value="<%=carts[i].Qtn%>">
+                            <button onclick="window.location='/addoneqtn?cardid=<%=carts[i]._id%>'">+</button>
+
+                        </div>
+                    </div>
+
+                    <%} %>
+
+
+
+            </div>
+
+            <!-- Summary -->
+            <div class="summary">
+                <h3>Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹ <%=totalAmount%></span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>₹ <%=totalAmount%></span>
+                </div>
+
+                <button onclick="window.location='/buy'" class="checkout-btn">Proceed to Checkout</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

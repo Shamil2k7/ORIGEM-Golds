@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ORIGEM</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8b5e3c;
+            --dark: #3d2b1f;
+            --bg: #fdfaf7;
+            --white: #ffffff;
+            --border: #eee;
+            --gold: #c49a6c;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+        }
+
+        /* header */
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+        }
+
+        /* container */
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 30px;
+        }
+
+        /* layout */
+
+        .checkout-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* form */
+
+        .checkout-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Poppins';
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        /* payment */
+
+        .payment-method {
+            margin-top: 20px;
+        }
+
+        .payment-method label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* summary */
+
+        .summary {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary h3 {
+            font-family: 'Playfair Display';
+            margin-top: 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .total {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .place-order {
+            width: 100%;
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .place-order:hover {
+            background: black;
+        }
+
+        /* product list */
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        /* responsive */
+
+        @media(max-width:768px) {
+
+            .checkout-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">ORIGEM</div>
+        <div>Checkout</div>
+    </header>
+
+    <div class="container">
+
+        <h1>Checkout</h1>
+
+        <div class="checkout-wrapper">
+
+            <!-- Shipping Form -->
+
+            <form class="checkout-form" action="/buy" method="POST">
+
+                <h3>Shipping Address</h3>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email">
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea name="address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" name="city">
+                </div>
+
+                <div class="form-group">
+                    <label>Pincode</label>
+                    <input type="text" name="pincode">
+                </div>
+
+                <div class="payment-method">
+
+                    <h3>Payment Method</h3>
+
+                    <label>
+                        <input type="radio" name="payment" value="COD" checked>
+                        Cash on Delivery
+                    </label>
+
+                    <label>
+                        <input type="radio" name="payment" value="Online">
+                        Online Payment
+                    </label>
+
+                </div>
+
+                <button class="place-order">Place Order</button>
+
+            </form>
+
+            <!-- Order Summary -->
+
+            <div class="summary">
+
+                <h3>Order Summary</h3>
+
+                <% carts.forEach(product=> { %>
+
+                    <div class="product">
+                        <span>
+                            <%= product.Name %> x <%= product.Qtn %>
+                        </span>
+                        <span>₹ <%= product.Price * product.Qtn %></span>
+                    </div>
+
+                    <% }) %>
+
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span>Free</span>
+                        </div>
+
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>₹ <%= totalAmount %></span>
+                        </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

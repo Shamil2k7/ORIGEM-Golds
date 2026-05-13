@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Origem Clone</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
+
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #fdfaf7;
+            overflow-x: hidden;
+            /* Light off-white background */
+        }
+
+        h1,
+        h2,
+        .logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Announcement Bar */
+        .top-bar {
+            background-color: #3d2b1f;
+            /* Dark brown */
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #8b5e3c;
+            /* Lighter brown from the image */
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9rem;
+        }
+        a{
+            text-decoration: none;
+        }
+        .header-icons{
+            display: flex;
+            gap: 20px;
+            font-size: 24px;
+
+        }
+        .header-icons span a{
+            color: white;
+            font-size: 24px;
+        }
+        .heading {
+            width: 100%;
+            height: 50px;
+            background-color: #e2e2e2;
+            display: flex;
+            padding: 20px;
+        
+        }
+
+        section {
+            width: 100%;
+            display: flex;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: row;
+        }
+
+        aside {
+            width: 20%;
+            height: 100%;
+            background-color: white;
+            border-right: whiteblack solid;
+        }
+.link-wrapper{
+    margin-left: 50px;
+}
+        .porducts {
+            width: 80%;
+            min-height: 100vh;
+            background-color: #ffffff;
+            padding: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .product-image img {
+            width: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price {
+            font-weight: bold;
+            color: #8b5e3c;
+            margin-top: 15px;
+        }
+
+        /* Color Swatches */
+        .swatches {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .swatch {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .white {
+            background-color: #e5e5e5;
+        }
+
+        .gold {
+            background-color: #d4af37;
+        }
+
+        .rose {
+            background-color: #e0b0ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        5% Off on First Purchase
+    </div>
+
+    <header>
+        <div onclick="window.location='/'" class="logo">ORIGEM</div>
+        <nav>
+            <a href="/porducts?catary=Ring">Rings</a>
+            <a href="/porducts?catary=Earrings">Earrings</a>
+            <a href="/porducts?catary=Bangles">Bangles</a>
+            <a href="/porducts?catary=Bracelets">Bracelets</a>
+            <a href="/porducts?catary=Necklaces">Necklaces</a>
+        </nav>
+        <div class="header-icons">
+            <span></span>
+            <span><i class="bi bi-heart"></i></span>
+            <span><a href="/cart"><i class="bi bi-cart3"></i></a></span>
+            <span><a href="/profile"><i class="bi bi-person-circle"></i></a></span>
+        </div>
+    </header>
+    <section>
+        <div class="heading">
+            <div class="link-wrapper">
+                <a href="/">Home/</a><a href="">Product</a>
+            </div>
+        </div>
+        <div class="main-content">
+            <aside>
+
+            </aside>
+            <div class="porducts">
+                <div class="product-grid">
+                    <% for (let i=0; i < products.length; i++) {%>
+
+                        <div onclick="window.location='/detiles?productid=<%=products[i]._id%>'" class="product-card">
+                            <div class="product-image">
+                                <img src="/image/<%= products[i].Image %>">
+                                <span class="wishlist"></span>
+                            </div>
+                            <div class="product-info">
+                                <p class="price">₹<%=products[i].Price%>
+                                </p>
+                                <p class="product-name">
+                                    <%=products[i].Description%>
+                                </p>
+                                <div class="swatches">
+                                    <span class="swatch white"></span>
+                                    <span class="swatch gold"></span>
+                                    <span class="swatch rose"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <%} %>
+
+
+
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+</body>
+
+</html>

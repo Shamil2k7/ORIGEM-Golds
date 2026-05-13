@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - ORIGEM</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8b5e3c;
+            --dark: #3d2b1f;
+            --bg: #fdfaf7;
+            --white: #ffffff;
+            --border: #eee;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+        }
+
+        /* Layout */
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: var(--dark);
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 15px 0;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #c49a6c;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .main h1 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 30px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        .profile-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        /* Order Table */
+        .table-container {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th {
+            background: #f7f3ef;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .completed {
+            background: #d4af37;
+            color: white;
+        }
+
+        .pending {
+            background: #c0392b;
+            color: white;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                display: flex;
+                justify-content: space-around;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>ORIGEM</h2>
+            <a href="#">Dashboard</a>
+            <a href="#">My Orders</a>
+            <a href="#">Wishlist</a>
+            <a href="#">Profile Settings</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <h1>My Account</h1>
+
+            <!-- Profile Section -->
+            <div class="profile-card">
+
+                <h3>Profile Information</h3>
+                <p><strong>Name:</strong>
+                    <%= user.User %>
+                </p>
+                <p><strong>Email:</strong>
+                    <%= user.Email %>
+                </p>
+                <button class="btn">Edit Profile</button>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="table-container">
+                <h3>Order History</h3>
+                <table>
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    <% for (let i=0; i < orders.length; i++) { %>
+                        <tr>
+                            <td><%=orders[i].Date%></td>
+                            <td>₹ <%=orders[i].Total%>
+                            </td>
+                            <td><span class="status completed">
+                                    <%=orders[i].Status%>
+                                </span></td>
+                            <td><button class="btn"></button></td>
+                        </tr>
+                        <% } %>
+
+
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
